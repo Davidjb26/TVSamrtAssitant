@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="232" />
+    </clipPath>
+  </defs>
+
+  <circle cx="256" cy="256" r="232" fill="#ffffff" />
+  <image
+    href="/favicon.png"
+    x="24"
+    y="24"
+    width="464"
+    height="464"
+    clip-path="url(#circleClip)"
+    preserveAspectRatio="xMidYMid slice"
+  />
+</svg>
