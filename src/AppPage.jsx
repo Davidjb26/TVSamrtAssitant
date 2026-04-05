@@ -14,6 +14,25 @@ import {
 const MotionArticle = motion.article
 const MotionSection = motion.section
 const VOICEFLOW_SCRIPT_ID = 'voiceflow-chat-widget'
+const AUTO_OPEN_ATTEMPTS = 20
+const AUTO_OPEN_DELAY_MS = 350
+
+function tryOpenChat(attempt = 0) {
+  const vfWindow = window
+
+  if (vfWindow.voiceflow?.chat?.open) {
+    vfWindow.voiceflow.chat.open()
+    return
+  }
+
+  if (attempt >= AUTO_OPEN_ATTEMPTS) {
+    return
+  }
+
+  window.setTimeout(() => {
+    tryOpenChat(attempt + 1)
+  }, AUTO_OPEN_DELAY_MS)
+}
 
 function loadVoiceflowWidget() {
   const vfWindow = window
@@ -37,10 +56,7 @@ function loadVoiceflowWidget() {
     })
 
     vfWindow.__tvSmartAssistantChatLoaded = true
-
-    window.setTimeout(() => {
-      vfWindow.voiceflow?.chat?.open()
-    }, 300)
+    tryOpenChat()
   }
 
   const existingScript = document.getElementById(VOICEFLOW_SCRIPT_ID)
@@ -135,7 +151,7 @@ const fadeInUp = {
 }
 
 function openChat() {
-  window.voiceflow?.chat?.open()
+  tryOpenChat()
 }
 
 export default function AppPage() {
